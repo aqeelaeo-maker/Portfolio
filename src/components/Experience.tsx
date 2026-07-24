@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Briefcase, Building2, Calendar, CheckCircle2 } from 'lucide-react';
 
 const experiences = [
   {
@@ -6,72 +7,105 @@ const experiences = [
     role: 'Senior Full Stack Engineer',
     company: 'Tech Innovators Inc.',
     period: '2021 — Present',
-    description: 'Leading the development of highly scalable microservices architecture. Spearheaded the migration from an aging monolith to a modern Node.js and React stack, dramatically improving performance metrics and developmental velocity.',
+    type: 'Full-time',
+    description: 'Lead engineer directing full-stack architecture for high-scale web platforms. Spearheaded the migration from legacy monolithic systems to modular React/Node.js microservices, cutting response latencies by 45% and boosting system throughput.',
+    highlights: [
+      'Architected REST & GraphQL endpoints handling 5M+ monthly API calls.',
+      'Mentored 6 junior/mid-level engineers on TypeScript standards & CI/CD best practices.',
+      'Integrated real-time analytics dashboards using WebSockets and Redis.'
+    ]
   },
   {
     id: 2,
     role: 'Software Engineer',
     company: 'Digital Solutions Agency',
     period: '2018 — 2021',
-    description: 'Developed robust client-facing web applications. Implemented comprehensive CI/CD pipelines and automated testing protocols, which reduced overall deployment time by 60%.',
+    type: 'Full-time',
+    description: 'Designed and deployed bespoke web applications for global enterprise clients. Developed automated build pipelines and Dockerized development environments that reduced code deployment cycles by 60%.',
+    highlights: [
+      'Built custom e-commerce engines with Stripe & PayPal payment gateways.',
+      'Achieved 99.8% unit test coverage across core payment processing modules.'
+    ]
   },
   {
     id: 3,
-    role: 'Frontend Developer',
+    role: 'Frontend Web Developer',
     company: 'Creative Web Studio',
     period: '2016 — 2018',
-    description: 'Engineered responsive, highly accessible, and interactive user interfaces using React and modern CSS architectures. Worked tightly with product designers to guarantee pixel-perfect translation of wireframes.',
+    type: 'Contract',
+    description: 'Delivered pixel-perfect, accessible user interfaces for SaaS startups and creative agency clients. Standardized component library systems in React and modern CSS.',
+    highlights: [
+      'Implemented design tokens and reusable design system component packages.',
+      'Optimized Lighthouse performance scores from 65 to 98+ across 12 client sites.'
+    ]
   }
 ];
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-32 px-6 md:px-12 bg-[#000000] border-t border-white/5 relative">
-      <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="mb-20"
-        >
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tighter text-white mb-4">
-            Professional <span className="text-neutral-500">Journey</span>
+    <section id="experience" className="py-28 px-6 md:px-12 bg-[#07090e] border-t border-white/5 relative">
+      <div className="max-w-5xl mx-auto">
+        
+        {/* Header */}
+        <div className="mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 text-xs font-mono mb-4">
+            <Briefcase className="w-3.5 h-3.5" /> CAREER TIMELINE
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+            Professional <span className="text-gradient-emerald">Experience</span>
           </h2>
-        </motion.div>
+        </div>
 
-        <div className="space-y-12">
+        {/* Timeline Stack */}
+        <div className="space-y-8">
           {experiences.map((exp, index) => (
             <motion.div
               key={exp.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative p-8 md:p-10 rounded-[2rem] border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500"
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className="p-8 rounded-3xl glass-panel glass-panel-hover"
             >
-              <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-6 gap-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4 pb-6 border-b border-white/5">
                 <div>
-                  <h3 className="text-2xl font-semibold tracking-tight text-white mb-2 group-hover:text-neutral-200 transition-colors">
-                    {exp.role}
-                  </h3>
-                  <h4 className="text-lg text-neutral-400 font-medium">
-                    {exp.company}
-                  </h4>
+                  <div className="flex items-center gap-3 mb-1">
+                    <h3 className="text-2xl font-bold text-white">{exp.role}</h3>
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-medium">
+                      {exp.type}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 text-slate-400 font-medium text-sm">
+                    <Building2 className="w-4 h-4 text-emerald-400" />
+                    <span>{exp.company}</span>
+                  </div>
                 </div>
-                <div className="mt-2 md:mt-0">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full border border-white/10 bg-white/5 font-mono text-xs text-neutral-400 tracking-widest uppercase">
-                    {exp.period}
-                  </span>
+
+                <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 border border-white/10 text-xs font-mono text-slate-300">
+                  <Calendar className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>{exp.period}</span>
                 </div>
               </div>
-              
-              <p className="text-neutral-400 font-light leading-relaxed max-w-3xl mix-blend-plus-lighter">
+
+              <p className="text-slate-300 text-base leading-relaxed mb-6 font-normal">
                 {exp.description}
               </p>
+
+              {/* Bullet Highlights */}
+              <div className="space-y-2.5">
+                <span className="text-xs font-mono text-slate-500 uppercase tracking-wider block mb-1">Key Impact & Deliverables:</span>
+                {exp.highlights.map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-2.5 text-sm text-slate-400">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );

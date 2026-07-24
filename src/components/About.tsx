@@ -1,81 +1,137 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Code2, Database, Layout, Server, Terminal, Cpu } from 'lucide-react';
+import { Layout, Server, Database, Terminal, Code2, Cpu, CheckCircle, ShieldCheck, Zap } from 'lucide-react';
 
-const skills = [
-  { name: 'Frontend', icon: <Layout className="w-5 h-5" />, items: ['React', 'Next.js', 'Vue', 'Tailwind', 'Framer'] },
-  { name: 'Backend', icon: <Server className="w-5 h-5" />, items: ['Node.js', 'Express', 'Python', 'Go'] },
-  { name: 'Database', icon: <Database className="w-5 h-5" />, items: ['PostgreSQL', 'MongoDB', 'Redis'] },
-  { name: 'DevOps', icon: <Terminal className="w-5 h-5" />, items: ['Docker', 'AWS', 'CI/CD', 'Linux'] },
-  { name: 'Languages', icon: <Code2 className="w-5 h-5" />, items: ['TypeScript', 'JavaScript', 'Python', 'SQL'] },
-  { name: 'Tools', icon: <Cpu className="w-5 h-5" />, items: ['Git', 'VS Code', 'Figma', 'Terminal'] },
+const skillCategories = [
+  {
+    title: 'Frontend Engineering',
+    icon: <Layout className="w-5 h-5 text-emerald-400" />,
+    description: 'Building ultra-responsive, accessible, and reactive user interfaces.',
+    skills: ['React 19', 'Next.js 15', 'TypeScript', 'Tailwind CSS v4', 'Framer Motion', 'State Management']
+  },
+  {
+    title: 'Backend & APIs',
+    icon: <Server className="w-5 h-5 text-emerald-400" />,
+    description: 'Architecting RESTful & GraphQL microservices with low latency.',
+    skills: ['Node.js', 'Express.js', 'Python', 'Go', 'REST APIs', 'WebSockets']
+  },
+  {
+    title: 'Databases & Storage',
+    icon: <Database className="w-5 h-5 text-emerald-400" />,
+    description: 'Designing performant relational and NoSQL database schemas.',
+    skills: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma ORM', 'Drizzle', 'SQLite']
+  },
+  {
+    title: 'Cloud & DevOps',
+    icon: <Terminal className="w-5 h-5 text-emerald-400" />,
+    description: 'Automating deployment pipelines and infrastructure scalability.',
+    skills: ['Docker', 'AWS', 'Google Cloud', 'CI/CD Pipelines', 'Linux', 'Vite / Nginx']
+  },
+  {
+    title: 'Core Languages',
+    icon: <Code2 className="w-5 h-5 text-emerald-400" />,
+    description: 'Writing strictly typed, maintainable, and self-documenting code.',
+    skills: ['TypeScript', 'JavaScript ESNext', 'Python 3', 'Go', 'SQL', 'HTML5/CSS3']
+  },
+  {
+    title: 'AI & Tools',
+    icon: <Cpu className="w-5 h-5 text-emerald-400" />,
+    description: 'Leveraging AI capabilities and modern developer tooling.',
+    skills: ['Gemini API', 'OpenAI Integration', 'Git / GitHub', 'VS Code', 'Postman', 'Figma']
+  }
 ];
 
 export default function About() {
   return (
-    <section id="about" className="py-32 px-6 md:px-12 bg-[#000000] border-t border-white/5 relative">
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.03)_0%,transparent_70%)]" />
-
-      <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12">
-          
-          {/* Left Column - Text */}
-          <div className="lg:col-span-5 flex flex-col justify-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8 }}
-            >
-              <h2 className="text-4xl md:text-5xl font-semibold tracking-tighter text-white mb-8">
-                Engineering <span className="text-neutral-500">Excellence</span>
-              </h2>
-              
-              <div className="space-y-6 text-neutral-400 font-light text-lg leading-relaxed mix-blend-plus-lighter">
-                <p>
-                  I am a software engineer focused on building robust, scalable applications. By bridging the gap between rigorous engineering and clean design, I create products that perform flawlessly.
-                </p>
-                <p>
-                  My approach prioritizes clean architecture, type safety, and modern deployment strategies to ensure high availability and spectacular user experiences.
-                </p>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Right Column - Bento Grid */}
-          <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {skills.map((skill, index) => (
-                <motion.div
-                  key={skill.name}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="group relative p-6 rounded-[1.5rem] border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-500 overflow-hidden"
-                >
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/[0.02] rounded-full blur-3xl group-hover:bg-white/[0.04] transition-colors duration-500" />
-                  
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-3 mb-6">
-                      <div className="p-2 rounded-xl bg-white/5 text-neutral-400 group-hover:text-white group-hover:scale-110 transition-all duration-300">
-                        {skill.icon}
-                      </div>
-                      <h3 className="font-semibold tracking-tight text-white">{skill.name}</h3>
-                    </div>
-                    <ul className="flex flex-wrap gap-2">
-                      {skill.items.map((item) => (
-                        <li key={item} className="px-3 py-1 text-xs text-neutral-400 font-mono border border-white/10 rounded-md bg-black/40">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.div>
-              ))}
+    <section id="about" className="py-28 px-6 md:px-12 bg-[#07090e] border-t border-white/5 relative">
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 text-xs font-mono mb-4">
+              <Zap className="w-3.5 h-3.5" /> PROFESSIONAL BACKGROUND
             </div>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+              Engineering <span className="text-gradient-emerald">Excellence</span>
+            </h2>
+          </div>
+          <p className="max-w-md text-slate-300 font-normal text-base leading-relaxed">
+            I bridge complex backend architecture with modern frontend experiences. Focused on clean code, automated workflows, and high availability.
+          </p>
+        </div>
+
+        {/* Bio Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
+          <div className="p-8 rounded-3xl glass-panel glass-panel-hover">
+            <ShieldCheck className="w-8 h-8 text-emerald-400 mb-4" />
+            <h3 className="text-xl font-bold text-white mb-2">Clean Architecture</h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Every project is constructed with modular design, strict TypeScript typing, and scalable folder structures ready for growth.
+            </p>
           </div>
 
+          <div className="p-8 rounded-3xl glass-panel glass-panel-hover">
+            <Zap className="w-8 h-8 text-emerald-400 mb-4" />
+            <h3 className="text-xl font-bold text-white mb-2">Performance First</h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Optimized for fast cold-starts, minimal bundle sizes, efficient database query indexing, and instant UI interactions.
+            </p>
+          </div>
+
+          <div className="p-8 rounded-3xl glass-panel glass-panel-hover">
+            <CheckCircle className="w-8 h-8 text-emerald-400 mb-4" />
+            <h3 className="text-xl font-bold text-white mb-2">Direct Communication</h3>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Fast response times via WhatsApp and Email. Clear milestone reporting and collaborative problem solving from day one.
+            </p>
+          </div>
         </div>
+
+        {/* Technical Skills Section */}
+        <div id="skills" className="pt-8">
+          <h3 className="text-2xl font-bold text-white mb-8 flex items-center gap-2">
+            <span>Technical Capabilities</span>
+            <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">2026 Tech Stack</span>
+          </h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {skillCategories.map((cat, index) => (
+              <motion.div
+                key={cat.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="p-6 rounded-2xl glass-panel glass-panel-hover flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="p-2.5 rounded-xl bg-slate-800/80 border border-white/10">
+                      {cat.icon}
+                    </div>
+                    <h4 className="font-bold text-lg text-white">{cat.title}</h4>
+                  </div>
+                  <p className="text-xs text-slate-400 mb-5 leading-relaxed">
+                    {cat.description}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
+                  {cat.skills.map((skill) => (
+                    <span 
+                      key={skill}
+                      className="px-2.5 py-1 text-xs font-mono text-slate-300 bg-slate-900/90 rounded-lg border border-white/10 hover:border-emerald-500/40 transition-colors"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
       </div>
     </section>
   );
